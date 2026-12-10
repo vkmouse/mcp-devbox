@@ -1,0 +1,5 @@
+# bash 腳本一定要 LF；PowerShell 用 CRLF，且要存成 UTF-8 含 BOM（5.1 才不會把中文讀成亂碼）
+* text=auto
+*.sh text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf

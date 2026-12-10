@@ -1,0 +1,10 @@
+# 白名單：app/、bin/、config/.env（含 token）、data/（瀏覽器登入資料）等都不能進版控
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/.devcontainer/
+!/scripts/
+!/config/
+/config/*
+!/config/.env.example

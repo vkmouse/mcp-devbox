@@ -1,0 +1,21 @@
+{
+  "name": "mcp-devbox",
+  // 需要 Ubuntu 24.04 的 webkit2gtk 4.1
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "secrets": {
+    "MCP_AUTH_TOKEN": { "description": "mcp-adapter 的 Bearer token，至少 24 字元" },
+    "TUNNEL_TOKEN": { "description": "Cloudflare Tunnel token" }
+  },
+  // onCreate 安裝與編譯（可被 prebuild 快取）；postCreate 才拿得到使用者的 secrets，再跑一次寫入 .env
+  "onCreateCommand": "bash scripts/linux/init.sh",
+  "postCreateCommand": "bash scripts/linux/init.sh",
+  "postStartCommand": "bash scripts/linux/restart.sh --if-configured",
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "noVNC", "onAutoForward": "silent" }
+  }
+}
